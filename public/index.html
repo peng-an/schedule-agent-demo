@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>日程助手</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <h1>日程助手</h1>
+  </header>
+  <main>
+    <section class="panel chat" aria-labelledby="chat-title">
+      <div class="panel-header">
+        <h2 id="chat-title">对话</h2>
+        <span class="badge"><span class="dot"></span> 智能助手</span>
+      </div>
+      <div id="messages" role="log" aria-label="对话记录" tabindex="0">
+        <p class="message assistant">你好！你可以让我查日程、加一个安排，或帮你改期和取消。</p>
+      </div>
+      <div id="suggestions" class="suggestions" role="group" aria-label="快捷指令"></div>
+      <form id="composer">
+        <label class="sr-only" for="message">输入日程指令</label>
+        <input id="message" name="message" placeholder="输入日程指令…" maxlength="1500" autocomplete="off" required>
+        <button id="send" type="submit">发送 <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
+    <section class="panel agenda" aria-labelledby="agenda-title">
+      <div class="panel-header">
+        <h2 id="agenda-title">我的日程</h2>
+        <span class="badge">上海时间 · UTC+8</span>
+      </div>
+      <div id="events" aria-live="polite" aria-atomic="true">正在加载日程…</div>
+    </section>
+  </main>
+</body>
+</html>
